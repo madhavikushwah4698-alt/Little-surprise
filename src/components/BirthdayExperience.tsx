@@ -1410,6 +1410,18 @@ export function BirthdayExperience({
                 />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-xl border border-[#EFE6D9]" />
                 <div className="relative z-10">
+                  <motion.h2
+                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: reduced ? 0.25 : 0.7,
+                      delay: reduced ? 0 : 0.3,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="font-hindi mb-4 text-[clamp(1.4rem,3vw,1.85rem)] leading-[1.45] font-medium text-[#5C4B40]"
+                  >
+                    जब पहली बार मिले थे
+                  </motion.h2>
                   <p className="font-hindi mx-auto max-w-[46ch] whitespace-pre-line text-[clamp(1.08rem,2.3vw,1.3rem)] leading-[2.05] text-[#6E5D52]">
                     {`जब पहली बार तुझसे मिला तब सोचा ना था
 कि कभी हम इतना करीब आ पाएँगे।
