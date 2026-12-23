@@ -16,9 +16,9 @@ interface BirthdayExperienceProps {
   onContinueToChallenge?: () => void;
 }
 
-type ChapterNumber = 1 | 2 | 3 | 4 | 5;
+type ChapterNumber = 1 | 2 | 3 | 4 | 5 | 6;
 
-const TOTAL_CHAPTERS = 5;
+const TOTAL_CHAPTERS = 6;
 
 function PaperGrainOverlay() {
   return (
@@ -1370,17 +1370,87 @@ export function BirthdayExperience({
                     </div>
                   </article>
 
-                  {onContinueToChallenge && (
-                    <div className="mt-7">
-                      <ContinueButton
-                        onClick={onContinueToChallenge}
-                        reducedMotion={reduced}
-                      />
-                    </div>
-                  )}
+                  <div className="mt-7">
+                    <ContinueButton onClick={goNext} reducedMotion={reduced} />
+                  </div>
                 </motion.section>
               );
             })()}
+          {/* PAGE 6 — ADDITIONAL RECEIVED POEM */}
+          {chapter === 6 && (
+            <motion.section
+              key="story-page-6"
+              aria-labelledby="page-6-heading"
+              {...chapterTransition}
+              className="mx-auto flex w-full max-w-[760px] flex-col items-center text-center"
+            >
+              <p className="text-[11.5px] font-medium tracking-[0.22em] text-[#A18C77] uppercase">
+                Words worth keeping · IV
+              </p>
+              <h1
+                id="page-6-heading"
+                className="font-editorial mt-2.5 text-[clamp(2rem,4.2vw,3rem)] leading-[1.14] font-medium tracking-[-0.015em] text-[#403128]"
+                style={{ textWrap: 'balance' }}
+              >
+                A poem from you
+              </h1>
+              <article
+                className="relative mt-6 w-full max-w-[600px] overflow-hidden rounded-2xl border border-[#E5D9C9] bg-[#FDFBF7] px-7 py-9 text-center shadow-[0_22px_54px_-24px_rgba(116,94,72,0.16)] sm:px-14 sm:py-12"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(circle at 50% 35%, rgba(255, 253, 249, 0.9) 0%, rgba(247, 241, 232, 0.55) 100%)',
+                }}
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-[0.03]"
+                  style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fourthPoemSheetPaper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fourthPoemSheetPaper)'/%3E%3C/svg%3E")`,
+                  }}
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-xl border border-[#EFE6D9]" />
+                <div className="relative z-10">
+                  <p className="font-hindi mx-auto max-w-[46ch] whitespace-pre-line text-[clamp(1.08rem,2.3vw,1.3rem)] leading-[2.05] text-[#6E5D52]">
+                    {`जब पहली बार तुझसे मिला तब सोचा ना था
+कि कभी हम इतना करीब आ पाएँगे।
+
+जब पहली बार मिले तब सोचा ना था,
+तेरे साथ मुझे मरहम सा लगता है
+हर चोट की दवा सा लगता है।
+
+जब पहली बार मिले तब सोचा ना था,
+तेरे साथ बात करते हैं
+तू सुकून मिल जाता है
+मानो कि मन शांत सा हो जाता है।
+
+कभी सोचा ना था
+कोई ऐसा भी मिलेगा,
+दुनिया में जो मुझे समझेगा
+जो मेरे लिए मेरे कुछ खास सा लगेगा।
+
+तू मिली मुझे इस तरह से है कि मैं बयाँ ना कर सकूँ,
+एक वक्त सा मिला जिसे भुला ना सकूँ।
+
+एक वक्त था जब मैं खुद में रहता था
+अपनी बात खुद में रखता था,
+मगर आज नहीं,
+मैं जानता हूँ मेरी कैसी भी बातें हों
+कोई है जो सुनेगा मुझे।
+
+जब पहली बार मिले थे तब सोचा ना था।`}
+                  </p>
+                </div>
+              </article>
+              {onContinueToChallenge && (
+                <div className="mt-7">
+                  <ContinueButton
+                    onClick={onContinueToChallenge}
+                    reducedMotion={reduced}
+                  />
+                </div>
+              )}
+            </motion.section>
+          )}
         </AnimatePresence>
       </main>
     </motion.div>
